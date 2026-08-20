@@ -6,10 +6,20 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/orders")
 public class OrderController {
 
-    @PostMapping
-    public String createOrder(
-            @RequestBody OrderRequest request) {
+    private final OrderRepository repository;
 
-        return "注文受付：" + request.getProduct();
+    public OrderController(OrderRepository repository) {
+        this.repository = repository;
+    }
+
+    @PostMapping
+    public String createOrder(@RequestBody OrderRequest request) {
+
+        Order order = new Order();
+        order.setProduct(request.getProduct());
+
+        repository.save(order);
+
+        return "注文登録完了";
     }
 }
